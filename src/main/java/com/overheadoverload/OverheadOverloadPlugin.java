@@ -17,7 +17,7 @@ import net.runelite.client.ui.overlay.OverlayManager;
 @Slf4j
 @PluginDescriptor(
 	name = "Overhead Overload",
-	description = "Counts down the ticks to your Chambers of Xeric overload refresh and shows a BREW cue above your head.",
+	description = "Shows your Chambers of Xeric overload refresh timer as a countdown above your character.",
 	tags = {"cox", "chambers", "xeric", "overload", "brew", "raid", "raids", "tick", "overhead"}
 )
 public class OverheadOverloadPlugin extends Plugin

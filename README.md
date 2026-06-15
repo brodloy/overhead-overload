@@ -1,41 +1,28 @@
 # Overhead Overload
 
-> Never lose a tick of DPS to a brew again.
-
-A [RuneLite](https://runelite.net/) plugin for the **Chambers of Xeric** that counts down to your
-overload refresh and tells you the exact tick to sip a Saradomin brew.
+A [RuneLite](https://runelite.net/) plugin that shows your **Chambers of Xeric** overload timer as a
+small countdown above your character, instead of as an infobox in the corner.
 
 ---
 
-## The problem it solves
+## Overview
 
-While you're overloaded in CoX, the overload restores all your combat stats every
-**15 seconds (25 game ticks)**. A Saradomin brew heals you but lowers those same stats — so if you
-brew at the wrong time, you fight with reduced offence until the next refresh.
+Like the standard overload timer, this plugin tracks how long until your overload next refreshes your
+stats (every 15 seconds / 25 ticks while overloaded in the Chambers). The only difference is *where*
+it's shown: the countdown is drawn above your player so it's in view while you're focused on the
+fight, and an optional label appears on the refresh tick as a reminder.
 
-The trick is to brew **one tick before the refresh**: the overload instantly restores everything
-the brew lowered, so you get the heal for free with zero DPS loss.
-
-**Overhead Overload** makes that trivial. It draws a live countdown above your player and flashes a
-green **BREW** cue on the perfect tick:
-
-```
-        5   4   3   2   1   BREW
-        └───────── ticks ─────────┘   ← sip here
-```
-
-Just watch your head and drink on **BREW**.
+It's purely a visual readout of information already on your screen — it doesn't do anything for you.
 
 ---
 
 ## Features
 
-- ⏱️ **Tick-accurate countdown** above your player, synced to the actual overload cycle.
-- 🟢 **BREW cue** lands exactly one tick before stats refresh — the optimal sip.
-- 🎚️ **Adjustable countdown length** — show anywhere from `3 2 1 BREW` up to a full cycle.
-- 🎨 **Fully customisable** colours, font size, bold, and vertical position.
-- 🪶 **Zero setup** — it only appears while you're overloaded in the Chambers, and hides itself
-  everywhere else.
+- A tick countdown to your next overload refresh, displayed above your character.
+- An optional text label (default "BREW") shown on the refresh tick.
+- Adjustable countdown length.
+- Customisable colours, font size, bold, and vertical position.
+- Only shows while you're overloaded in the Chambers of Xeric; hidden everywhere else.
 
 ---
 
@@ -43,11 +30,11 @@ Just watch your head and drink on **BREW**.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| **Countdown length** | How many numbers show before BREW (`3` → "3 2 1 BREW", `5` → "5 4 3 2 1 BREW"). Range 3–24. | `3` |
-| **Show countdown numbers** | Turn off to show only the BREW cue, no numbers. | On |
-| **Brew text** | The text shown on the cue tick. | `BREW` |
-| **Countdown colour** | Colour of the ticking numbers. | White |
-| **Brew colour** | Colour of the BREW cue. | Green |
+| **Countdown length** | How many numbers show before the label (`3` → "3 2 1 BREW", `5` → "5 4 3 2 1 BREW"). Range 3–24. | `3` |
+| **Show countdown numbers** | Turn off to show only the label, no numbers. | On |
+| **Brew text** | The text shown on the refresh tick. | `BREW` |
+| **Countdown colour** | Colour of the countdown numbers. | White |
+| **Brew colour** | Colour of the label. | Green |
 | **Font size** | Size of the overhead text. | `16` |
 | **Bold text** | Render the text in bold. | On |
 | **Height offset** | Raise or lower the text above your player. | `40` |
@@ -56,11 +43,10 @@ Just watch your head and drink on **BREW**.
 
 ## How it works
 
-The plugin tracks the Chambers of Xeric overload varbit
-`5418` (`COX_OVERLOAD_REFRESHES_REMAINING`). That varbit is set to `20` the moment you drink an
-overload and decrements by one every 25 ticks — on the **exact tick** your stats are restored. The
-countdown re-syncs to that decrement every cycle, so it stays correct even with world lag instead of
-drifting, and the BREW cue is pinned one tick ahead of it.
+The plugin reads the Chambers of Xeric overload varbit `5418`
+(`COX_OVERLOAD_REFRESHES_REMAINING`), which is set to `20` when you drink an overload and decrements
+by one every 25 ticks, on the tick your stats are restored. The countdown re-syncs to that value each
+cycle so it stays accurate, and the label is shown one tick ahead of it.
 
 ---
 
