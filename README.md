@@ -12,7 +12,7 @@ stats (every 15 seconds / 25 ticks while overloaded in the Chambers). The only d
 it's shown: the countdown is drawn above your player so it's in view while you're focused on the
 fight, and an optional label appears on the refresh tick as a reminder.
 
-It's purely a visual readout of information already on your screen — it doesn't do anything for you.
+It's purely a visual readout of information already on your screen.
 
 ---
 
