@@ -10,9 +10,8 @@ small countdown above your character, instead of as an infobox in the corner.
 Like the standard overload timer, this plugin tracks how long until your overload next refreshes your
 stats (every 15 seconds / 25 ticks while overloaded in the Chambers). The only difference is *where*
 it's shown: the countdown is drawn above your player so it's in view while you're focused on the
-fight, and an optional label appears on the refresh tick as a reminder.
-
-It's purely a visual readout of information already on your screen.
+fight, and an optional label appears on the refresh tick as a reminder. It's purely a visual readout
+of information already on your screen.
 
 ---
 
