@@ -1,0 +1,5 @@
+# Normalize line endings. Keep the gradle wrapper script LF so it runs on Linux CI.
+* text=auto eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+*.jar binary
