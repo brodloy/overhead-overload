@@ -1,65 +1,49 @@
-# Overhead Overload
+<div align="center">
 
-A [RuneLite](https://runelite.net/) plugin that shows your **Chambers of Xeric** overload timer as a
-small countdown above your character, instead of as an infobox in the corner.
+<img src="banner.png" alt="Overhead Overload" width="100%" />
 
----
+**Your Chambers of Xeric overload refresh timer, counted down above your character with a BREW cue on the tick.**
 
-## Overview
+[![RuneLite](https://img.shields.io/badge/RuneLite-Plugin-ea580c)](https://runelite.net/)
+[![Java](https://img.shields.io/badge/Java-11-007396?logo=openjdk&logoColor=white)](https://adoptium.net/temurin/releases/?version=11)
+[![License](https://img.shields.io/badge/License-BSD%202--Clause-blue.svg)](LICENSE)
+[![Game](https://img.shields.io/badge/Old%20School-RuneScape-5d0000)](https://oldschool.runescape.wiki/w/Overload_(Chambers_of_Xeric))
 
-Like the standard overload timer, this plugin tracks how long until your overload next refreshes your
-stats (every 15 seconds / 25 ticks while overloaded in the Chambers). The only difference is *where*
-it's shown: the countdown is drawn above your player so it's in view while you're focused on the
-fight, and an optional label appears on the refresh tick as a reminder. It's purely a visual readout
-of information already on your screen.
+</div>
 
 ---
+
+While you are overloaded in the Chambers of Xeric, the overload tops your stats back up every 15
+seconds. Overhead Overload shows the time until that next refresh as a small countdown above your
+own character instead of as a corner infobox, and prints a BREW label on the refresh tick. It only
+appears while you are actually overloaded in the Chambers and hides itself everywhere else.
 
 ## Features
 
-- A tick countdown to your next overload refresh, displayed above your character.
-- An optional text label (default "BREW") shown on the refresh tick.
-- Adjustable countdown length.
-- Customisable colours, font size, bold, and vertical position.
-- Only shows while you're overloaded in the Chambers of Xeric; hidden everywhere else.
+⏱️ **Countdown over your head**
 
----
+The ticks until your next overload refresh, drawn above your character so it is in view during the
+fight rather than tucked in the corner.
 
-## Configuration
+🟢 **BREW cue**
 
-| Setting | What it does | Default |
-| --- | --- | --- |
-| **Countdown length** | How many numbers show before the label (`3` → "3 2 1 BREW", `5` → "5 4 3 2 1 BREW"). Range 3–24. | `3` |
-| **Show countdown numbers** | Turn off to show only the label, no numbers. | On |
-| **Brew text** | The text shown on the refresh tick. | `BREW` |
-| **Countdown colour** | Colour of the countdown numbers. | White |
-| **Brew colour** | Colour of the label. | Green |
-| **Font size** | Size of the overhead text. | `16` |
-| **Bold text** | Render the text in bold. | On |
-| **Height offset** | Raise or lower the text above your player. | `40` |
+On the refresh tick the countdown turns into a label. The text (default "BREW") and its colour are
+both yours to set.
 
----
+🔢 **Pick the lead-in**
 
-## How it works
+Choose how many numbers count down before the cue, anywhere from 3 up to a full 24. You can also
+hide the numbers entirely and keep just the cue.
 
-The plugin reads the Chambers of Xeric overload varbit `5418`
-(`COX_OVERLOAD_REFRESHES_REMAINING`), which is set to `20` when you drink an overload and decrements
-by one every 25 ticks, on the tick your stats are restored. The countdown re-syncs to that value each
-cycle so it stays accurate, and the label is shown one tick ahead of it.
+🎨 **Looks how you want**
 
----
+Separate colours for the countdown and the cue, plus font size, bold, and how high the text sits
+above your character.
 
-## Building from source
-
-```sh
-./gradlew run        # launch a dev-mode RuneLite client with the plugin loaded
-./gradlew build      # compile + checks
-```
-
-Requires JDK 11.
-
----
+> It reads the game's own overload refresh timer, the same information the default overload timer
+> uses, and does nothing outside the Chambers of Xeric.
 
 ## License
 
-[BSD 2-Clause](LICENSE) © 2026 Zootum
+BSD 2-Clause. Old School RuneScape and the Overload are © Jagex Ltd; this is a fan-made plugin, not
+affiliated with or endorsed by Jagex. The icon is the in-game Overload potion sprite.
